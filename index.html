@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Profesionist — Service Auto Premium Satu Mare</title>
+  <meta name="description" content="Service auto autorizat RAR in Satu Mare. Mecanica, diagnoza, ITP, aer conditionat. 20 ani experienta, tehnicieni certificati, garantie scrisa." />
+  <meta name="keywords" content="service auto satu mare, ITP satu mare, diagnoza auto, reparatii auto, auto profesionist" />
+  <meta property="og:title" content="Auto Profesionist — Service Auto Premium Satu Mare" />
+  <meta property="og:description" content="Service auto autorizat RAR. 20 ani experienta, 4500+ clienti multumiti." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: #08080A; font-family: 'Montserrat', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font-family: 'Montserrat', sans-serif; }
+
+    /* ── CSS Variables ── */
+    :root {
+      --orange: #FF4D00;
+      --orange-light: #FF7A00;
+      --bg: #08080A;
+      --bg-alt: #0D0D10;
+      --border: rgba(255,255,255,0.07);
+      --border-orange: rgba(255,77,0,0.25);
+      --text-sec: rgba(255,255,255,0.70);
+      --text-muted: rgba(255,255,255,0.50);
+      --font-display: 'Bebas Neue', sans-serif;
+      --shadow-orange: 0 8px 32px rgba(255,77,0,0.40);
+      --trans: all 0.3s ease;
+    }
+
+    /* ── Animations ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.6); }
+    }
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes reveal-left {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes reveal-right {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes count-up { from { opacity:0; } to { opacity:1; } }
+
+    .car-float { animation: float 3.5s ease-in-out infinite; }
+    .pulse-dot { animation: pulse 2s infinite; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.reveal-left  { transform: translateX(-40px); }
+    .reveal.reveal-right { transform: translateX(40px); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Focus ── */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1280px; margin: 0 auto; width: 100%; padding: 0 clamp(1rem,4vw,3rem); }
+    .section    { padding: 6rem clamp(1rem,4vw,3rem); }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 clamp(1rem,4vw,3rem);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-bottom 0.3s ease;
+    }
+    #nav.scrolled {
+      background: rgba(8,8,10,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,77,0,0.15);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg,#FF4D00,#FF7A00);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-logo-title { font-family: var(--font-display); font-size: 20px; color: #fff; letter-spacing: 2px; line-height: 1; }
+    .nav-logo-sub   { font-size: 9px; color: var(--orange); letter-spacing: 3px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-link {
+      color: var(--text-sec); font-size: 13px; font-weight: 600;
+      letter-spacing: 1.5px; text-decoration: none; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--orange); }
+    .nav-cta {
+      background: linear-gradient(135deg,#FF4D00,#FF7A00);
+      color: #fff; padding: 10px 22px; border-radius: 6px;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .burger {
+      display: none; background: none; border: none; color: #fff; cursor: pointer;
+      padding: 4px; align-items: center; justify-content: center;
+    }
+    .mobile-menu {
+      display: none; background: rgba(8,8,10,0.98);
+      border-top: 1px solid rgba(255,77,0,0.2); padding: 1.5rem 2rem 2rem;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-link {
+      display: block; color: var(--text-sec); padding: 12px 0;
+      font-size: 15px; font-weight: 600; letter-spacing: 1.5px;
+      text-decoration: none; text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 20px; background: linear-gradient(135deg,#FF4D00,#FF7A00);
+      color: #fff; padding: 14px 20px; border-radius: 6px;
+      font-weight: 700; text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden; background: #08080A;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,77,0,0.03) 1px,transparent 1px),
+                        linear-gradient(90deg,rgba(255,77,0,0.03) 1px,transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .hero-glow-1 {
+      position: absolute; top: 20%; right: -5%; width: 600px; height: 600px;
+      background: radial-gradient(circle,rgba(255,77,0,0.12),transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: 10%; left: -5%; width: 400px; height: 400px;
+      background: radial-gradient(circle,rgba(255,120,0,0.07),transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 7rem 0 5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,77,0,0.10); border: 1px solid rgba(255,77,0,0.30);
+      border-radius: 100px; padding: 6px 16px; margin-bottom: 32px;
+    }
+    .hero-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+    .hero-tag-text { color: #FF7A00; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem,7vw,6rem); line-height: 0.95;
+      color: #fff; margin-bottom: 24px; letter-spacing: 2px;
+    }
+    .hero-h1 .grad {
+      background: linear-gradient(135deg,#FF4D00,#FF9500);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc { color: var(--text-sec); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.7; margin-bottom: 40px; max-width: 480px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg,#FF4D00,#FF7A00);
+      color: #fff; padding: 16px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 15px; letter-spacing: 1px; text-decoration: none;
+      box-shadow: var(--shadow-orange); transition: var(--trans); border: none; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,77,0,0.55); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      padding: 16px 28px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      text-decoration: none; transition: var(--trans); background: transparent;
+    }
+    .btn-secondary:hover { border-color: var(--orange); background: rgba(255,77,0,0.08); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 52px; flex-wrap: wrap; }
+    .hero-stat-num   { font-family: var(--font-display); font-size: 36px; color: var(--orange); line-height: 1; }
+    .hero-stat-label { color: var(--text-muted); font-size: 12px; letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
+    .hero-visual { position: relative; }
+    .hero-card {
+      background: linear-gradient(135deg,rgba(255,77,0,0.08),rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,77,0,0.25); border-radius: 24px; padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge-row { display: flex; justify-content: space-between; margin-top: 20px; gap: 12px; flex-wrap: wrap; }
+    .hero-badge-item {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,77,0,0.08); border: 1px solid rgba(255,77,0,0.2);
+      border-radius: 8px; padding: 8px 14px; flex: 1; min-width: 120px;
+    }
+    .hero-badge-text { color: var(--text-sec); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
+    .hero-floating-badge {
+      position: absolute; top: -20px; right: -20px;
+      background: linear-gradient(135deg,#FF4D00,#FF7A00);
+      border-radius: 12px; padding: 12px 16px; text-align: center;
+      box-shadow: var(--shadow-orange);
+    }
+    .hero-floating-badge .big { font-family: var(--font-display); font-size: 28px; color: #fff; line-height: 1; }
+    .hero-floating-badge .small { font-size: 9px; color: rgba(255,255,255,0.85); letter-spacing: 1.5px; font-weight: 700; line-height: 1.4; }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll span { color: rgba(255,255,255,0.30); font-size: 10px; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
+    .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom,rgba(255,77,0,0.6),transparent); }
+
+    /* ── STATS BAR ── */
+    #stats { background: linear-gradient(135deg,#FF4D00,#FF7A00); padding: 1.5rem clamp(1rem,4vw,3rem); }
+    .stats-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center; }
+    .stat-num   { font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem); color: #fff; line-height: 1; }
+    .stat-label { color: rgba(255,255,255,0.80); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    /* ── SECTION HEADER ── */
+    .section-tag { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+    .section-h2  { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); color: #fff; line-height: 1; letter-spacing: 2px; }
+    .section-h2 .accent { color: var(--orange); }
+    .section-desc { color: var(--text-muted); margin-top: 16px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+    /* ── SERVICES ── */
+    #servicii { background: #08080A; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 24px; }
+    .service-card {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+    .service-card:hover {
+      background: rgba(255,77,0,0.06); border-color: rgba(255,77,0,0.45);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(255,77,0,0.15);
+    }
+    .service-card:hover .card-top-line { opacity: 1; }
+    .card-top-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 2px; opacity: 0;
+      background: linear-gradient(90deg,transparent,#FF4D00,transparent); transition: opacity 0.3s;
+    }
+    .service-badge { position: absolute; top: 16px; right: 16px; background: var(--orange); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 2px; padding: 4px 8px; border-radius: 4px; }
+    .service-icon-wrap {
+      width: 52px; height: 52px; background: rgba(255,77,0,0.08); border: 1px solid rgba(255,77,0,0.15);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+      transition: var(--trans);
+    }
+    .service-card:hover .service-icon-wrap { background: rgba(255,77,0,0.20); border-color: rgba(255,77,0,0.55); }
+    .service-title { font-family: var(--font-display); font-size: 24px; color: #fff; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .service-desc  { color: var(--text-sec); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .service-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .service-features li { display: flex; align-items: center; gap: 10px; color: var(--text-sec); font-size: 13px; }
+    .service-more { margin-top: 24px; display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.30); font-size: 13px; font-weight: 700; letter-spacing: 1px; transition: color 0.3s; }
+    .service-card:hover .service-more { color: var(--orange); }
+
+    /* ── WHY US ── */
+    #why { background: #0D0D10; border-top: 1px solid rgba(255,77,0,0.08); border-bottom: 1px solid rgba(255,77,0,0.08); padding: 5rem clamp(1rem,4vw,3rem); }
+    .why-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1280px; margin: 0 auto; }
+    .why-small { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .why-card  { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .why-card-title { font-weight: 700; color: #fff; font-size: 14px; margin: 12px 0 8px; }
+    .why-card-desc  { color: var(--text-sec); font-size: 12px; line-height: 1.6; }
+
+    /* ── BOOKING ── */
+    #programare { background: #08080A; }
+    .booking-wrap  { max-width: 860px; margin: 0 auto; }
+    .step-indicator { display: flex; align-items: center; justify-content: center; margin-bottom: 40px; }
+    .step-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .step-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.05); border: 2px solid var(--border);
+      font-weight: 700; font-size: 14px; color: rgba(255,255,255,0.30);
+      transition: var(--trans);
+    }
+    .step-circle.active { background: rgba(255,77,0,0.15); border-color: var(--orange); color: #fff; }
+    .step-circle.done   { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .step-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+    .step-label.active { color: var(--orange); }
+    .step-line { width: 80px; height: 1px; background: var(--border); margin: 0 8px 20px; transition: background 0.3s; }
+    .step-line.done { background: var(--orange); }
+    .booking-card {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,77,0,0.25);
+      border-radius: 20px; padding: clamp(1.5rem,4vw,3rem);
+    }
+    .booking-panel { display: none; }
+    .booking-panel.active { display: block; }
+    .booking-subtitle { color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 20px; }
+    .service-options { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 12px; }
+    .service-opt-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; color: var(--text-sec);
+      cursor: pointer; font-weight: 600; font-size: 14px; text-align: left; transition: var(--trans);
+    }
+    .service-opt-btn:hover, .service-opt-btn.selected {
+      background: rgba(255,77,0,0.15); border-color: var(--orange); color: var(--orange);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-full { grid-column: span 2; }
+    .form-label { color: var(--text-sec); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+    .form-input {
+      width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px; color: #fff; font-size: 15px; outline: none;
+      font-family: 'Montserrat', sans-serif; transition: border-color 0.2s; color-scheme: dark;
+    }
+    .form-input:focus { border-color: var(--orange); }
+    textarea.form-input { resize: vertical; }
+    .time-slots { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .time-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 4px; color: var(--text-sec);
+      cursor: pointer; font-weight: 600; font-size: 13px; font-family: 'Montserrat',sans-serif; transition: var(--trans);
+    }
+    .time-btn:hover, .time-btn.selected { background: rgba(255,77,0,0.20); border-color: var(--orange); color: var(--orange); }
+    .booking-actions { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .btn-back {
+      background: none; border: 1px solid var(--border); color: var(--text-sec);
+      padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-next {
+      background: linear-gradient(135deg,#FF4D00,#FF7A00); color: #fff;
+      border: none; padding: 14px 32px; border-radius: 8px; cursor: pointer;
+      font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px;
+      transition: var(--trans);
+    }
+    .btn-next:disabled { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.30); cursor: not-allowed; }
+    .btn-submit {
+      background: linear-gradient(135deg,#FF4D00,#FF7A00); color: #fff; border: none;
+      padding: 14px 36px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 15px;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 24px rgba(255,77,0,0.35);
+    }
+    .summary-box {
+      background: rgba(255,77,0,0.06); border: 1px solid rgba(255,77,0,0.25);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 24px;
+      display: flex; gap: 24px; flex-wrap: wrap;
+    }
+    .summary-label { color: var(--text-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+    .summary-value { font-weight: 700; font-size: 14px; }
+    .error-text { color: #FF6B6B; font-size: 12px; margin-top: 4px; font-weight: 600; display: none; }
+    .success-panel { text-align: center; padding: 3rem 1rem; display: none; }
+    .success-panel.visible { display: block; }
+    .success-icon {
+      width: 72px; height: 72px; background: rgba(255,77,0,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    }
+    .success-title { font-family: var(--font-display); font-size: 36px; color: #fff; letter-spacing: 2px; margin-bottom: 16px; }
+
+    /* ── TESTIMONIALS ── */
+    #testimoniale { background: #0D0D10; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 24px; }
+    .testimonial-card { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; position: relative; }
+    .testimonial-quote { position: absolute; top: 20px; right: 20px; font-family: var(--font-display); font-size: 80px; color: rgba(255,77,0,0.07); line-height: 1; pointer-events: none; }
+    .stars { display: flex; gap: 4px; margin-bottom: 16px; }
+    .testimonial-text { color: var(--text-sec); line-height: 1.75; font-size: 14px; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; min-width: 44px;
+      background: linear-gradient(135deg,#FF4D00,#FF7A00); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 20px; color: #fff;
+    }
+    .author-name { color: #fff; font-weight: 700; font-size: 14px; }
+    .author-role { color: var(--text-muted); font-size: 12px; }
+    .brands-row { margin-top: 60px; text-align: center; }
+    .brands-label { color: rgba(255,255,255,0.40); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; }
+    .brands-pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .brand-pill { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 10px 20px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; }
+
+    /* ── CTA BAND ── */
+    #cta-band {
+      padding: 4rem clamp(1rem,4vw,3rem);
+      background: linear-gradient(135deg,rgba(255,77,0,0.12),rgba(255,120,0,0.05));
+      border-top: 1px solid rgba(255,77,0,0.15); border-bottom: 1px solid rgba(255,77,0,0.15);
+    }
+    .cta-band-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .cta-band-title { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); color: #fff; letter-spacing: 2px; line-height: 1; }
+    .cta-band-desc { color: var(--text-sec); margin-top: 8px; font-size: 14px; }
+    .cta-band-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-outline-orange {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,77,0,0.40); color: var(--orange);
+      padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 14px;
+      letter-spacing: 1px; text-decoration: none; transition: var(--trans);
+    }
+    .btn-outline-orange:hover { background: rgba(255,77,0,0.08); }
+
+    /* ── FOOTER ── */
+    footer { background: #060608; border-top: 1px solid rgba(255,77,0,0.12); padding: 4rem clamp(1rem,4vw,3rem) 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand-text { color: var(--text-sec); line-height: 1.8; font-size: 14px; max-width: 340px; margin-bottom: 24px; }
+    .social-row { display: flex; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-sec); text-decoration: none; transition: var(--trans);
+    }
+    .social-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .footer-col-title { color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-contact-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .footer-contact-text { color: var(--text-sec); font-size: 13px; line-height: 1.6; }
+    .schedule-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .schedule-day   { color: var(--text-sec); font-size: 13px; }
+    .schedule-hours { font-weight: 700; font-size: 13px; }
+    .schedule-hours.open   { color: var(--orange); }
+    .schedule-hours.closed { color: rgba(255,255,255,0.30); }
+    .map-box {
+      margin-top: 20px; border-radius: 10px; border: 1px solid rgba(255,77,0,0.25); height: 120px;
+      background: rgba(255,77,0,0.04); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+    }
+    .map-link { color: var(--orange); font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: 1px; }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom span { color: rgba(255,255,255,0.40); font-size: 12px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid  { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .why-grid   { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links  { display: none; }
+      .burger     { display: flex; }
+      .form-row   { grid-template-columns: 1fr; }
+      .form-full  { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .why-small  { grid-template-columns: 1fr; }
+    }
+
+    /* ── SVG Icons ── */
+    .icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navigatie principala">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Auto Profesionist - Acasa">
+      <div class="nav-logo-icon">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/><circle cx="16" cy="17" r="2"/><circle cx="7" cy="17" r="2"/><path d="M3 9h8"/><path d="M14 3v4h4"/></svg>
+      </div>
+      <div>
+        <div class="nav-logo-title">AUTO PROFESIONIST</div>
+        <div class="nav-logo-sub">SATU MARE · DAL 2004</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#servicii" class="nav-link">Servicii</a>
+      <a href="#programare" class="nav-link">Programare</a>
+      <a href="#testimoniale" class="nav-link">Testimoniale</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="tel:+40744308756" class="nav-cta" aria-label="Suna la +40 744 308 756">
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +40 744 308 756
+      </a>
+    </div>
+
+    <button class="burger" id="burger-btn" aria-label="Deschide meniu" aria-expanded="false">
+      <svg id="burger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" role="menu">
+    <a href="#servicii" class="mobile-link" role="menuitem" onclick="closeMobileMenu()">Servicii</a>
+    <a href="#programare" class="mobile-link" role="menuitem" onclick="closeMobileMenu()">Programare</a>
+    <a href="#testimoniale" class="mobile-link" role="menuitem" onclick="closeMobileMenu()">Testimoniale</a>
+    <a href="#contact" class="mobile-link" role="menuitem" onclick="closeMobileMenu()">Contact</a>
+    <a href="tel:+40744308756" class="mobile-cta" aria-label="Suna acum">
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Suna Acum
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Sectiunea principala">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow-2" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-grid">
+      <!-- Copy -->
+      <div>
+        <div class="hero-tag">
+          <div class="hero-dot pulse-dot" aria-hidden="true"></div>
+          <span class="hero-tag-text">SERVICE AUTORIZAT RAR · SATU MARE</span>
+        </div>
+        <h1 class="hero-h1">
+          MASINA TA<br>
+          <span class="grad">MERITA</span><br>
+          CEL MAI BUN
+        </h1>
+        <p class="hero-desc">20 de ani de expertiza, echipamente de top si tehnicieni certificati. Diagnozam, reparam si livram la timp &mdash; fara surprize la factura.</p>
+        <div class="hero-btns">
+          <a href="#programare" class="btn-primary" aria-label="Mergi la programare rapida">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Programare Rapida
+          </a>
+          <a href="tel:+40744308756" class="btn-secondary" aria-label="Suna acum">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Suna Acum
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" data-counter="20" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Ani Experienta</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-counter="4500" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Clienti Multumiti</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-counter="98" data-suffix="%">0%</div>
+            <div class="hero-stat-label">Satisfactie</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card">
+          <div class="car-float">
+            <svg viewBox="0 0 500 250" style="width:100%;opacity:0.9;filter:drop-shadow(0 0 30px rgba(255,77,0,0.30))">
+              <defs>
+                <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF4D00"/>
+                  <stop offset="100%" stop-color="#FF9500"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 170 L80 130 L130 100 L200 90 L310 90 L380 115 L430 140 L440 170 Z" fill="rgba(255,255,255,0.05)" stroke="url(#cg)" stroke-width="2"/>
+              <path d="M150 130 L185 100 L310 95 L350 115 L370 130 Z" fill="rgba(255,77,0,0.15)" stroke="rgba(255,77,0,0.40)" stroke-width="1.5"/>
+              <path d="M165 127 L188 103 L250 99 L250 127 Z" fill="rgba(255,120,0,0.20)" stroke="rgba(255,77,0,0.50)" stroke-width="1"/>
+              <path d="M258 127 L258 99 L305 97 L345 118 L345 127 Z" fill="rgba(255,120,0,0.20)" stroke="rgba(255,77,0,0.50)" stroke-width="1"/>
+              <circle cx="145" cy="175" r="32" fill="rgba(20,20,24,1)" stroke="url(#cg)" stroke-width="3"/>
+              <circle cx="145" cy="175" r="16" fill="none" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <circle cx="360" cy="175" r="32" fill="rgba(20,20,24,1)" stroke="url(#cg)" stroke-width="3"/>
+              <circle cx="360" cy="175" r="16" fill="none" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <ellipse cx="432" cy="152" rx="12" ry="8" fill="rgba(255,200,0,0.60)"/>
+              <ellipse cx="432" cy="152" rx="20" ry="14" fill="rgba(255,200,0,0.10)"/>
+              <line x1="40" y1="207" x2="460" y2="207" stroke="rgba(255,77,0,0.30)" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="80"  y1="215" x2="80"  y2="230" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <line x1="160" y1="215" x2="160" y2="230" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <line x1="240" y1="215" x2="240" y2="230" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <line x1="320" y1="215" x2="320" y2="230" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+              <line x1="400" y1="215" x2="400" y2="230" stroke="rgba(255,77,0,0.40)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="hero-badge-row">
+            <div class="hero-badge-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="hero-badge-text">Garantie Lucrare</span>
+            </div>
+            <div class="hero-badge-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span class="hero-badge-text">Diagnoza Rapida</span>
+            </div>
+            <div class="hero-badge-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="hero-badge-text">Autorizat RAR</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-floating-badge">
+          <div class="big">20</div>
+          <div class="small">ANI<br>EXPERTIZA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Descopera</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ══════════════════════════════════════════════════ -->
+<section id="stats" aria-label="Statistici">
+  <div class="stats-grid">
+    <div><div class="stat-num" data-counter="4500" data-suffix="+">0+</div><div class="stat-label">Clienti Serviti</div></div>
+    <div><div class="stat-num" data-counter="20" data-suffix="+">0+</div><div class="stat-label">Ani Experienta</div></div>
+    <div><div class="stat-num" data-counter="98" data-suffix="%">0%</div><div class="stat-label">Clienti Multumiti</div></div>
+    <div><div class="stat-num" data-counter="8" data-suffix="h">0h</div><div class="stat-label">Program Zilnic</div></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══════════════════════════════════════════════════ -->
+<section id="servicii" class="section" aria-label="Serviciile noastre">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem">
+      <div class="section-tag">// CE FACEM MAI BINE</div>
+      <h2 class="section-h2">SERVICII DE<br><span class="accent">INALTA PRECIZIE</span></h2>
+      <p class="section-desc">Fiecare interventie este documentata, fiecare piesa este originala sau echivalenta certificata.</p>
+    </div>
+    <div class="services-grid">
+
+      <article class="service-card reveal" style="transition-delay:0s" aria-label="Serviciu: Mecanica Generala">
+        <div class="card-top-line" aria-hidden="true"></div>
+        <div class="service-badge">POPULAR</div>
+        <div class="service-icon-wrap">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 class="service-title">Mecanica Generala</h3>
+        <p class="service-desc">Motor, transmisie, frane, suspensie &mdash; reparatii complete executate de tehnicieni certificati cu echipamente de ultima generatie.</p>
+        <ul class="service-features">
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Schimb distributie</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Reparatii frana</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Suspensie &amp; directie</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Esapament</li>
+        </ul>
+        <div class="service-more" aria-hidden="true">Afla mai mult <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.1s" aria-label="Serviciu: Diagnoza Electronica">
+        <div class="card-top-line" aria-hidden="true"></div>
+        <div class="service-icon-wrap">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3 class="service-title">Diagnoza Electronica</h3>
+        <p class="service-desc">Scanare completa OBD cu echipamente profesionale. Identificam orice defectiune in timp real, fara presupuneri.</p>
+        <ul class="service-features">
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Scanare OBD full</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Resetare erori</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Calibrari senzori</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Raport detaliat</li>
+        </ul>
+        <div class="service-more" aria-hidden="true">Afla mai mult <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.2s" aria-label="Serviciu: Linie I.T.P">
+        <div class="card-top-line" aria-hidden="true"></div>
+        <div class="service-badge">RAPID</div>
+        <div class="service-icon-wrap">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="11" y2="16"/></svg>
+        </div>
+        <h3 class="service-title">Linie I.T.P</h3>
+        <p class="service-desc">Statie ITP autorizata RAR. Pregatim vehiculul si efectuam inspectia in aceeasi zi, fara asteptare.</p>
+        <ul class="service-features">
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Autorizat RAR</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Pregatire ITP</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Aceeasi zi</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Verificare completa</li>
+        </ul>
+        <div class="service-more" aria-hidden="true">Afla mai mult <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.3s" aria-label="Serviciu: Aer Conditionat">
+        <div class="card-top-line" aria-hidden="true"></div>
+        <div class="service-icon-wrap">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="service-title">Aer Conditionat</h3>
+        <p class="service-desc">Igienizare, reincarcare freon si diagnosticare sistem AC. Conduci confortabil indiferent de anotimp.</p>
+        <ul class="service-features">
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Reincarcare freon</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Igienizare UV</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Verificare scapari</li>
+          <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Filtru Polen</li>
+        </ul>
+        <div class="service-more" aria-hidden="true">Afla mai mult <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══════════════════════════════════════════════════ -->
+<section id="why" aria-label="De ce Auto Profesionist">
+  <div class="why-grid">
+    <div class="reveal reveal-left">
+      <div class="section-tag">// DE CE NE ALEG</div>
+      <h2 class="section-h2" style="margin-bottom:24px">NU SUNTEM<br>UN SERVICE<br><span class="accent">OBISNUIT</span></h2>
+      <p style="color:rgba(255,255,255,0.70);line-height:1.8;font-size:15px;margin-bottom:32px">Din 2004, am construit o reputatie bazata pe onestitate, competenta tehnica si respectul fata de client. Masina ta nu este un numar &mdash; este transportul tau zilnic si o investitie importanta.</p>
+      <a href="#programare" style="display:inline-flex;align-items:center;gap:8px;color:#FF4D00;font-weight:700;font-size:14px;letter-spacing:1px;text-decoration:none">
+        Programeaza o vizita
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="reveal reveal-right">
+      <div class="why-small">
+        <div class="why-card">
+          <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="why-card-title">Garantie Scrisa</div>
+          <div class="why-card-desc">Toate lucrarile au garantie. Daca ceva nu e in regula, remediem gratuit.</div>
+        </div>
+        <div class="why-card">
+          <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="why-card-title">Receptie Directa</div>
+          <div class="why-card-desc">Tehnicianul iti explica problema fata in fata. Fara intermediari.</div>
+        </div>
+        <div class="why-card">
+          <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/><circle cx="16" cy="17" r="2"/><circle cx="7" cy="17" r="2"/><path d="M3 9h8"/><path d="M14 3v4h4"/></svg>
+          <div class="why-card-title">Masina la Schimb</div>
+          <div class="why-card-desc">Ramai mobil. Iti punem la dispozitie o masina pe durata lucrarilor.</div>
+        </div>
+        <div class="why-card">
+          <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          <div class="why-card-title">Pret Corect</div>
+          <div class="why-card-desc">Oferta de pret inainte de orice lucrare. Zero surprize la factura.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING ════════════════════════════════════════════════════ -->
+<section id="programare" class="section" aria-label="Formular programare">
+  <div class="booking-wrap container">
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem">
+      <div class="section-tag">// SIMPLU SI RAPID</div>
+      <h2 class="section-h2">PROGRAMARE<br><span class="accent">ONLINE</span></h2>
+      <p style="color:rgba(255,255,255,0.50);margin-top:12px;line-height:1.7">3 pasi simpli. Confirmare in 30 de minute pe telefon.</p>
+    </div>
+
+    <div class="step-indicator" role="list" aria-label="Pasi programare">
+      <div class="step-item" role="listitem">
+        <div class="step-circle active" id="sc1">1</div>
+        <span class="step-label active" id="sl1">Serviciu</span>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-item" role="listitem">
+        <div class="step-circle" id="sc2">2</div>
+        <span class="step-label" id="sl2">Data &amp; Ora</span>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-item" role="listitem">
+        <div class="step-circle" id="sc3">3</div>
+        <span class="step-label" id="sl3">Contact</span>
+      </div>
+    </div>
+
+    <div class="booking-card reveal">
+      <!-- SUCCESS -->
+      <div class="success-panel" id="success-panel" role="alert" aria-live="polite">
+        <div class="success-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3 class="success-title">PROGRAMARE INREGISTRATA!</h3>
+        <div class="summary-box" id="success-summary" style="justify-content:center;margin-bottom:20px"></div>
+        <p style="color:rgba(255,255,255,0.70);line-height:1.7">Te vom contacta in maxim 30 de minute pentru confirmare.<br><strong style="color:#FF4D00">+40 744 308 756</strong></p>
+        <button onclick="resetBooking()" style="margin-top:28px;background:rgba(255,77,0,0.10);border:1px solid rgba(255,77,0,0.25);color:#FF4D00;padding:12px 28px;border-radius:8px;cursor:pointer;font-weight:700;font-size:14px">
+          Fa o noua programare
+        </button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="booking-panel active" id="panel1">
+        <h3 class="booking-subtitle">Ce serviciu doresti?</h3>
+        <div class="service-options" id="service-options">
+          <button class="service-opt-btn" onclick="selectService(this,'Mecanica Generala')">Mecanica Generala</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Diagnoza Electronica')">Diagnoza Electronica</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Linie I.T.P.')">Linie I.T.P.</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Aer Conditionat')">Aer Conditionat</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Schimb Ulei')">Schimb Ulei</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Schimb Distributie')">Schimb Distributie</button>
+          <button class="service-opt-btn" onclick="selectService(this,'Altul')">Altul</button>
+        </div>
+        <div class="booking-actions" style="justify-content:flex-end">
+          <button class="btn-next" id="step1-next" onclick="goToStep(2)" disabled>
+            Continua <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="booking-panel" id="panel2">
+        <h3 class="booking-subtitle">Alege data si ora</h3>
+        <div class="form-row">
+          <div>
+            <label for="booking-date" class="form-label">Data</label>
+            <input type="date" id="booking-date" class="form-input" aria-required="true" oninput="checkStep2()" />
+          </div>
+          <div>
+            <label class="form-label">Ora</label>
+            <div class="time-slots" id="time-slots">
+              <button class="time-btn" onclick="selectTime(this,'09:00')">09:00</button>
+              <button class="time-btn" onclick="selectTime(this,'10:00')">10:00</button>
+              <button class="time-btn" onclick="selectTime(this,'11:00')">11:00</button>
+              <button class="time-btn" onclick="selectTime(this,'12:00')">12:00</button>
+              <button class="time-btn" onclick="selectTime(this,'14:00')">14:00</button>
+              <button class="time-btn" onclick="selectTime(this,'15:00')">15:00</button>
+              <button class="time-btn" onclick="selectTime(this,'16:00')">16:00</button>
+              <button class="time-btn" onclick="selectTime(this,'17:00')">17:00</button>
+            </div>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <button class="btn-back" onclick="goToStep(1)">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            Inapoi
+          </button>
+          <button class="btn-next" id="step2-next" onclick="goToStep(3)" disabled>
+            Continua <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="booking-panel" id="panel3">
+        <h3 class="booking-subtitle">Detaliile tale de contact</h3>
+        <div class="summary-box" id="step3-summary"></div>
+        <div class="form-row">
+          <div>
+            <label for="f-name" class="form-label">Numele tau *</label>
+            <input type="text" id="f-name" class="form-input" placeholder="Ion Popescu" aria-required="true" />
+            <div class="error-text" id="err-name">Numele este obligatoriu.</div>
+          </div>
+          <div>
+            <label for="f-phone" class="form-label">Telefon *</label>
+            <input type="tel" id="f-phone" class="form-input" placeholder="07xx xxx xxx" aria-required="true" maxlength="10" />
+            <div class="error-text" id="err-phone">Numarul trebuie sa aiba 10 cifre si sa inceapa cu 07.</div>
+          </div>
+          <div class="form-full">
+            <label for="f-car" class="form-label">Marca si modelul</label>
+            <input type="text" id="f-car" class="form-input" placeholder="ex: Dacia Logan 2018" />
+          </div>
+          <div class="form-full">
+            <label for="f-notes" class="form-label">Note suplimentare</label>
+            <textarea id="f-notes" class="form-input" rows="3" placeholder="Descrie pe scurt problema sau intrebarile tale..."></textarea>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <button class="btn-back" onclick="goToStep(2)">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            Inapoi
+          </button>
+          <button class="btn-submit" onclick="submitBooking()">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Trimite Programarea
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ══════════════════════════════════════════════ -->
+<section id="testimoniale" class="section" aria-label="Testimoniale clienti">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem">
+      <div class="section-tag">// CE SPUN CLIENTII</div>
+      <h2 class="section-h2">RECENZII<br><span class="accent">REALE</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal" aria-label="Testimonial de la Alexandru Muresan">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <div class="stars" aria-label="Rating: 5 stele">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Am adus masina cu o problema la suspensie pe care alt service nu o putea depista. Echipa a identificat si reparat totul in 4 ore. Impresionat de profesionalism."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">A</div>
+          <div>
+            <div class="author-name">Alexandru Muresan</div>
+            <div class="author-role">Client fidel din 2016 &middot; BMW Seria 5</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.12s" aria-label="Testimonial de la Diana Kovacs">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <div class="stars" aria-label="Rating: 5 stele">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"ITP-ul l-am facut de 3 ani la ei. Rapid, corect, fara surprize la factura. Recomand cu toata increderea oricui din Satu Mare."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">D</div>
+          <div>
+            <div class="author-name">Diana Kovacs</div>
+            <div class="author-role">Client din 2019 &middot; Volkswagen Golf</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.24s" aria-label="Testimonial de la Mihai Deac">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <div class="stars" aria-label="Rating: 5 stele">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF4D00" stroke="#FF4D00" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Schimb distributie la Logan. Pretul corect, piesele originale, masina gata a doua zi. Nu am ce sa reprosez. Profesionisti adevarati."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div>
+            <div class="author-name">Mihai Deac</div>
+            <div class="author-role">Client din 2021 &middot; Dacia Logan</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="brands-row reveal">
+      <div class="brands-label">LUCRAM CU TOATE MARCILE</div>
+      <div class="brands-pills" role="list" aria-label="Marci auto suportate">
+        <div class="brand-pill" role="listitem">BMW</div>
+        <div class="brand-pill" role="listitem">Mercedes</div>
+        <div class="brand-pill" role="listitem">Audi</div>
+        <div class="brand-pill" role="listitem">Volkswagen</div>
+        <div class="brand-pill" role="listitem">Toyota</div>
+        <div class="brand-pill" role="listitem">Ford</div>
+        <div class="brand-pill" role="listitem">Renault</div>
+        <div class="brand-pill" role="listitem">Skoda</div>
+        <div class="brand-pill" role="listitem">Seat</div>
+        <div class="brand-pill" role="listitem">Hyundai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══════════════════════════════════════════════════ -->
+<section id="cta-band" aria-label="Apel la actiune">
+  <div class="cta-band-inner reveal">
+    <div>
+      <h3 class="cta-band-title">MASINA TA TE ASTEAPTA.<br><span style="color:#FF4D00">NOI SUNTEM GATA.</span></h3>
+      <p class="cta-band-desc">Suna acum sau programeaza-te online in 2 minute.</p>
+    </div>
+    <div class="cta-band-btns">
+      <a href="tel:+40744308756" class="btn-primary" aria-label="Suna acum">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Suna Acum
+      </a>
+      <a href="#programare" class="btn-outline-orange" aria-label="Programare online">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Programare Online
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════ -->
+<footer id="contact" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+          <div style="width:40px;height:40px;background:linear-gradient(135deg,#FF4D00,#FF7A00);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/><circle cx="16" cy="17" r="2"/><circle cx="7" cy="17" r="2"/><path d="M3 9h8"/><path d="M14 3v4h4"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:2px">AUTO PROFESIONIST</div>
+            <div style="font-size:9px;color:#FF4D00;letter-spacing:3px;font-weight:700">SERVICE AUTO &middot; SATU MARE</div>
+          </div>
+        </div>
+        <p class="footer-brand-text">Service auto autorizat RAR, partener Automeister din 2009. Experienta, integritate si calitate superioara din 2004.</p>
+        <div class="social-row">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Auto Profesionist pe Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Auto Profesionist pe Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item" aria-label="Adresa service">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;flex-shrink:0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="footer-contact-text">Str. Lucian Blaga Nr. 248E<br>Satu Mare 440247</span>
+        </div>
+        <div class="footer-contact-item" aria-label="Telefoane">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;flex-shrink:0" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="footer-contact-text">+40 744 308 756<br>+40 361 421 047</span>
+        </div>
+        <div class="footer-contact-item" aria-label="Email">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;flex-shrink:0" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="footer-contact-text">autoprofesionist@gmail.com</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Program</div>
+        <div class="schedule-row"><span class="schedule-day">Luni &ndash; Vineri</span><span class="schedule-hours open">09:00 &ndash; 18:00</span></div>
+        <div class="schedule-row"><span class="schedule-day">Sambata</span><span class="schedule-hours open">09:00 &ndash; 13:00</span></div>
+        <div class="schedule-row"><span class="schedule-day">Duminica</span><span class="schedule-hours closed">Inchis</span></div>
+        <div class="map-box">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <a href="https://maps.google.com/?q=Str.+Lucian+Blaga+248E+Satu+Mare" target="_blank" rel="noopener noreferrer" class="map-link" aria-label="Deschide locatia in Google Maps">DESCHIDE HARTA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 Auto Profesionist SRL &middot; Toate drepturile rezervate</span>
+      <span>Construit cu &#10084; pentru soferii din Satu Mare</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ JAVASCRIPT ═════════════════════════════════════════════════ -->
+<script>
+// ── State ──────────────────────────────────────────────────────────
+const state = { service: '', date: '', time: '' };
+
+// ── Nav scroll ────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── Mobile menu ───────────────────────────────────────────────────
+const burgerBtn  = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const burgerIcon = document.getElementById('burger-icon');
+
+burgerBtn.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  burgerBtn.setAttribute('aria-expanded', isOpen);
+  burgerIcon.innerHTML = isOpen
+    ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+    : '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+});
+
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  burgerBtn.setAttribute('aria-expanded', 'false');
+  burgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+}
+
+// ── IntersectionObserver reveal ───────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── Counter animation ─────────────────────────────────────────────
+function animateCounter(el, target, suffix, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target + suffix; clearInterval(timer); }
+    else el.textContent = Math.floor(start) + suffix;
+  }, 16);
+}
+
+const counterEls = document.querySelectorAll('[data-counter]');
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      animateCounter(el, parseInt(el.dataset.counter), el.dataset.suffix || '');
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counterEls.forEach(el => counterObs.observe(el));
+
+// ── Parallax hero grid ────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const grid = document.querySelector('.hero-bg-grid');
+  if (grid) grid.style.transform = 'translateY(' + (window.scrollY * 0.2) + 'px)';
+}, { passive: true });
+
+// ── Booking: Select service ───────────────────────────────────────
+function selectService(btn, name) {
+  document.querySelectorAll('.service-opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.service = name;
+  document.getElementById('step1-next').disabled = false;
+}
+
+// ── Booking: Select time ──────────────────────────────────────────
+function selectTime(btn, time) {
+  document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.time = time;
+  checkStep2();
+}
+
+// ── Booking: Check step 2 validity ───────────────────────────────
+function checkStep2() {
+  const dateVal = document.getElementById('booking-date').value;
+  state.date = dateVal;
+  document.getElementById('step2-next').disabled = !(dateVal && state.time);
+}
+
+// Set min date on booking input
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('booking-date');
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+});
+
+// ── Booking: Step navigation ──────────────────────────────────────
+function goToStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('panel' + i).classList.toggle('active', i === n);
+    const circle = document.getElementById('sc' + i);
+    const label  = document.getElementById('sl' + i);
+    circle.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '');
+    label.className  = 'step-label'  + (i === n ? ' active' : '');
+    circle.innerHTML = i < n
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
+      : i;
+  });
+  if (n > 1) document.getElementById('line1').classList.toggle('done', n > 1);
+  if (n > 2) document.getElementById('line2').classList.toggle('done', n > 2);
+
+  if (n === 3) {
+    const sumBox = document.getElementById('step3-summary');
+    sumBox.innerHTML =
+      '<div><span class="summary-label">Serviciu</span><span class="summary-value" style="color:#FF4D00">' + state.service + '</span></div>' +
+      '<div><span class="summary-label">Data</span><span class="summary-value">' + state.date + '</span></div>' +
+      '<div><span class="summary-label">Ora</span><span class="summary-value">' + state.time + '</span></div>';
+  }
+}
+
+// ── Booking: Submit ───────────────────────────────────────────────
+function submitBooking() {
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.replace(/\s/g, '');
+  const car   = document.getElementById('f-car').value.trim();
+  let valid = true;
+
+  // Validate name
+  const errName = document.getElementById('err-name');
+  if (!name) { errName.style.display = 'block'; valid = false; }
+  else errName.style.display = 'none';
+
+  // Validate phone (07xxxxxxxx)
+  const errPhone = document.getElementById('err-phone');
+  if (!phone || !/^07[0-9]{8}$/.test(phone)) { errPhone.style.display = 'block'; valid = false; }
+  else errPhone.style.display = 'none';
+
+  if (!valid) return;
+
+  // Show success
+  [1,2,3].forEach(i => document.getElementById('panel' + i).classList.remove('active'));
+  const successPanel = document.getElementById('success-panel');
+  successPanel.classList.add('visible');
+
+  const successSummary = document.getElementById('success-summary');
+  successSummary.innerHTML =
+    '<div><span class="summary-label">Serviciu</span><span class="summary-value" style="color:#FF4D00">' + state.service + '</span></div>' +
+    (car ? '<div><span class="summary-label">Masina</span><span class="summary-value">' + car + '</span></div>' : '') +
+    '<div><span class="summary-label">Data</span><span class="summary-value">' + state.date + '</span></div>' +
+    '<div><span class="summary-label">Ora</span><span class="summary-value">' + state.time + '</span></div>' +
+    '<div><span class="summary-label">Telefon</span><span class="summary-value">' + phone + '</span></div>';
+}
+
+// ── Booking: Reset ────────────────────────────────────────────────
+function resetBooking() {
+  state.service = ''; state.date = ''; state.time = '';
+  document.getElementById('success-panel').classList.remove('visible');
+  document.querySelectorAll('.service-opt-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('booking-date').value = '';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-car').value = '';
+  document.getElementById('f-notes').value = '';
+  document.getElementById('step1-next').disabled = true;
+  document.getElementById('step2-next').disabled = true;
+  document.getElementById('err-name').style.display = 'none';
+  document.getElementById('err-phone').style.display = 'none';
+  goToStep(1);
+}
+</script>
+
+</body>
+</html>
